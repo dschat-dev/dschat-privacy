@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS Chat 隐私政策</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px;
+         font: 16px/1.75 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         color: #1f2328; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #e6edf3; background: #0d1117; } }
+  h1 { font-size: 26px; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin-top: 32px; padding-bottom: 6px; border-bottom: 1px solid #d0d7de33; }
+  h3 { font-size: 16px; margin-top: 22px; }
+  .meta { color: #656d76; font-size: 14px; line-height: 1.9; margin-bottom: 8px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #d0d7de66; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { th { background: #161b22; } }
+  code { background: #f6f8fa; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  @media (prefers-color-scheme: dark) { code { background: #161b22; } }
+  blockquote { margin: 12px 0; padding: 8px 14px; border-left: 3px solid #2f81f7; background: #2f81f714; }
+  .footer { margin-top: 40px; color: #656d76; font-size: 13px; }
+  a { color: #0969da; }
+</style>
+</head>
+<body>
+
+<h1>DS Chat 隐私政策</h1>
+<p class="meta">
+  应用名称：DS Chat（鸿蒙原生版）<br>
+  应用包名：<code>com.local.dsnative</code><br>
+  开发者：dschat-dev<br>
+  生效日期：2026 年 11 月 27 日　版本：v1.1
+</p>
+
+<h2>一、概述</h2>
+<p>DS Chat 是一款运行在 HarmonyOS 设备上的第三方 AI 对话客户端。我们<strong>没有自建服务器</strong>，不运营任何云端账号体系，你的聊天数据默认只保存在你自己的设备上。</p>
+<p>本政策说明：本应用会处理哪些信息、为什么处理、发送到哪里、保存多久，以及你可以如何控制这些数据。</p>
+<p><strong>适用范围</strong>：仅适用于 DS Chat（<code>com.local.dsnative</code>）本身。</p>
+
+<h2>二、我们处理的信息</h2>
+
+<h3>2.1 仅保存在你设备本地的信息</h3>
+<table>
+<tr><th>信息类型</th><th>说明</th><th>存储位置</th></tr>
+<tr><td>会话与消息</td><td>你的提问、AI 的回答、时间、token 用量、点赞/点踩标记</td><td>应用本地数据库（SQLite）</td></tr>
+<tr><td>附件</td><td>你主动选择的图片及其本地副本、OCR 识别出的文字</td><td>应用沙箱目录</td></tr>
+<tr><td>API Key</td><td>你为调用 AI 服务填写的密钥</td><td>优先存入系统安全存储（Asset Store），否则存入应用私有存储；均仅本机可读</td></tr>
+<tr><td>设置</td><td>默认模型、深度思考开关、价格参数、自定义模型列表、Base URL</td><td>应用本地偏好存储</td></tr>
+<tr><td>设备信息</td><td>设备型号与系统版本（仅用于「设置 → 关于本机」展示）</td><td>仅实时读取展示，不保存、不上传</td></tr>
+<tr><td>备份文件</td><td>你主动「导出备份」生成的 JSON 文件</td><td>你选择的保存位置（如「下载」目录）</td></tr>
+</table>
+<p>以上信息<strong>不会自动上传到任何服务器</strong>，也不会离开你的设备（除非你在 2.2 中主动操作）。</p>
+
+<h3>2.2 你主动操作时才离开设备的信息</h3>
+<table>
+<tr><th>信息类型</th><th>发送对象</th><th>触发条件</th></tr>
+<tr><td>你输入的聊天文字</td><td><strong>你配置的 AI 服务提供方</strong>（默认 DeepSeek 官方 API <code>https://api.deepseek.com</code>）</td><td>你点击「发送」时</td></tr>
+<tr><td>你选择的图片</td><td>同上（仅在所选模型支持图片输入时上传至该服务文件接口）；不支持时仅在本机识别文字并发送文字</td><td>你发送带图片的消息时</td></tr>
+<tr><td>你的语音</td><td><strong>华为系统在线语音识别服务</strong>（系统能力，非本应用自建）</td><td>你按住麦克风说话时</td></tr>
+<tr><td>联网搜索关键词</td><td>同上 AI 服务提供方（搜索由其服务端执行）</td><td>你开启「智能搜索」并发送消息时</td></tr>
+<tr><td>消息中的链接</td><td>同上 AI 服务提供方（启用「链接阅读」时由其服务端抓取网页）</td><td>你发送含链接的消息时</td></tr>
+<tr><td>你请求的模型列表</td><td>同上 AI 服务提供方（请求会携带你的 API Key）</td><td>应用需要刷新模型列表时</td></tr>
+<tr><td>分享的对话文本</td><td><strong>你选择的系统分享目标</strong>（如微信、备忘录等）</td><td>你点击「分享对话」并选定目标应用时</td></tr>
+</table>
+<blockquote>如果你在设置中把 Base URL 改为其他第三方 AI 服务，你的聊天内容将发送给该第三方，其数据处理行为适用该第三方的隐私政策，本应用无法控制。</blockquote>
+
+<h3>2.3 剪贴板</h3>
+<ul>
+  <li><strong>读取</strong>：仅在你主动点击「从剪贴板粘贴」（粘贴 API Key）或「粘贴图片」时发生；应用不会在后台或启动时自动读取剪贴板</li>
+  <li><strong>写入</strong>：仅在你点击「复制消息」「复制全部对话」时发生</li>
+  <li>剪贴板内容不会被上传</li>
+</ul>
+
+<h3>2.4 我们明确不收集的信息</h3>
+<ul>
+  <li>设备唯一标识（IMEI / OAID / SN 等）</li>
+  <li>位置信息</li>
+  <li>通讯录、短信、通话记录</li>
+  <li>后台剪贴板内容</li>
+  <li>应用使用统计、崩溃上报、广告标识符</li>
+</ul>
+<p>本应用<strong>未集成任何广告 SDK，也未集成任何第三方统计分析 SDK</strong>。</p>
+
+<h2>三、权限说明</h2>
+<table>
+<tr><th>权限</th><th>用途</th><th>何时申请</th></tr>
+<tr><td><code>ohos.permission.INTERNET</code></td><td>访问你配置的 AI 服务接口</td><td>安装时声明，发送消息时使用</td></tr>
+<tr><td><code>ohos.permission.GET_NETWORK_INFO</code></td><td>判断网络状态，提示请求失败原因</td><td>应用运行时</td></tr>
+<tr><td><code>ohos.permission.MICROPHONE</code></td><td>语音输入（录音并交给系统语音识别）</td><td>你首次点击麦克风时</td></tr>
+</table>
+<p>相机、相册、文件选择均通过 HarmonyOS 系统选择器完成，应用<strong>不申请</strong>存储权限，也无法读取你未主动选择的文件。</p>
+<p>你可以随时在系统「设置 → 应用 → DS Chat → 权限」中关闭麦克风权限，关闭后语音输入不可用，其他功能不受影响。</p>
+
+<h2>四、存储位置与保存期限</h2>
+<ol>
+  <li><strong>全部本地存储</strong>：聊天记录、附件、设置仅保存在你的设备上，我们没有服务器，也不保留任何副本。</li>
+  <li><strong>保存期限</strong>：直到你删除为止。录音不会被保存为音频文件。</li>
+  <li><strong>删除方式</strong>：删除单条会话；设置 →「清除本地数据」；或卸载应用（系统会同时清除应用沙箱数据）。</li>
+  <li><strong>系统备份说明</strong>：本应用允许 HarmonyOS 系统备份其数据。如果你开启了华为云备份，应用数据可能由<strong>系统</strong>备份到你的华为账号云端，该备份由系统与你的账号管理，<strong>不由本应用上传</strong>。如需彻底清除云端副本，请在系统「设置 → 华为账号 → 云空间 → 云备份」中删除对应备份。</li>
+  <li><strong>备份文件</strong>：你主动导出的 JSON 备份保存在你指定的位置，由你自行保管；备份中<strong>不包含 API Key</strong>。</li>
+</ol>
+
+<h2>五、第三方共享清单</h2>
+<table>
+<tr><th>第三方</th><th>共享内容</th><th>目的</th><th>是否强制</th></tr>
+<tr><td>DeepSeek 官方 API（或你配置的其他 AI 服务）</td><td>文字、图片、搜索关键词、链接、API Key</td><td>生成 AI 回复</td><td>仅在你发送消息/刷新模型时</td></tr>
+<tr><td>华为在线语音识别（HarmonyOS 系统能力）</td><td>麦克风采集的音频</td><td>语音转文字</td><td>仅在你使用语音输入时</td></tr>
+<tr><td>你选定的系统分享目标</td><td>你分享的那段对话文本</td><td>由你决定导出到哪里</td><td>仅在你点击分享时</td></tr>
+<tr><td>华为云备份（系统能力，若你开启）</td><td>应用数据（含聊天记录）</td><td>系统级数据备份</td><td>由你的系统设置决定</td></tr>
+</table>
+<p>我们<strong>不向任何第三方出售、出租或提供</strong>你的个人信息用于营销或画像。</p>
+
+<h2>六、我们不做的事</h2>
+<ul>
+  <li>不建立用户账号体系，不收集手机号、邮箱</li>
+  <li>不做广告推送、不做用户画像</li>
+  <li>不做后台静默上传</li>
+  <li>不读取与你使用本应用无关的文件</li>
+</ul>
+
+<h2>七、你的权利</h2>
+<ol>
+  <li><strong>知情权</strong>：本政策说明全部处理行为</li>
+  <li><strong>访问权</strong>：所有数据都可在应用内查看</li>
+  <li><strong>删除权</strong>：见第四节（含系统云备份的删除方式）</li>
+  <li><strong>撤回同意</strong>：关闭麦克风权限、停用搜索、关闭系统云备份、卸载应用</li>
+  <li><strong>数据可携带</strong>：设置 →「导出备份」导出会话数据，「导入备份」恢复</li>
+</ol>
+
+<h2>八、未成年人保护</h2>
+<p>本应用不面向 14 周岁以下儿童单独提供服务。若你是未成年人，请在监护人指导下使用；监护人应知晓本应用会将聊天内容发送至第三方 AI 服务、语音输入会调用系统在线识别。我们不会主动收集未成年人的个人身份信息。</p>
+
+<h2>九、数据安全</h2>
+<ul>
+  <li>聊天数据存放在应用私有沙箱目录，其他应用无法直接访问</li>
+  <li>API Key 优先存入系统安全存储，且不会被写入日志</li>
+  <li>网络传输使用 HTTPS</li>
+  <li>图片在本机压缩与文字识别，识别过程不联网</li>
+  <li>请注意：没有任何技术能保证绝对安全，请勿在对话中发送身份证号、银行卡号等敏感信息</li>
+</ul>
+
+<h2>十、政策更新</h2>
+<p>本政策可能随应用功能变化而更新，更新后的版本会随应用新版本发布，并在文首更新生效日期。若涉及处理方式的重大变化，我们会在应用内明确提示。</p>
+
+<h2>十一、联系我们</h2>
+<p>对本政策有任何疑问，可通过以下方式联系开发者：</p>
+<ul>
+  <li>GitHub Issues：<a href="https://github.com/dschat-dev/DsChatNative/issues">https://github.com/dschat-dev/DsChatNative/issues</a></li>
+  <li>项目主页：<a href="https://github.com/dschat-dev/DsChatNative">https://github.com/dschat-dev/DsChatNative</a></li>
+</ul>
+
+<p class="footer">本政策自 2026 年 11 月 27 日起生效。</p>
+
+</body>
+</html>
